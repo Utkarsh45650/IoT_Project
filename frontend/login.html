@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - ESP32 Health Monitor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="login">
+    <main class="auth-shell">
+      <section class="auth-card">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Login</h1>
+        <p class="sub">Open your account and continue monitoring.</p>
+
+        <form id="authForm" class="auth-form">
+          <input id="usernameInput" type="text" placeholder="Username" maxlength="100" autocomplete="username" />
+          <input id="passwordInput" type="password" placeholder="Password" maxlength="200" autocomplete="current-password" />
+          <button id="submitBtn" type="submit">Login</button>
+        </form>
+
+        <p id="authError" class="error-text"></p>
+        <p class="auth-link-text">No account yet? <a href="/signup">Create one</a></p>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

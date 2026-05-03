@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ESP32 Health Monitor - History</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="history">
+    <main class="dashboard-shell">
+      <header class="dashboard-hero">
+        <div>
+          <p class="eyebrow">Saved records</p>
+          <h1>Health History</h1>
+          <p class="sub" id="usernameDisplay">-</p>
+        </div>
+        <div class="hero-actions">
+          <a class="ghost-btn ghost-link" href="/dashboard">Live Dashboard</a>
+          <button id="logoutBtn" type="button" class="ghost-btn">Logout</button>
+        </div>
+      </header>
+
+      <section class="analysis-grid history-layout">
+        <article class="analysis-card">
+          <div class="analysis-head">
+            <div>
+              <p class="eyebrow">Summary</p>
+              <h2>Health overview</h2>
+            </div>
+            <span id="readingStatus" class="pill">Loading</span>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="label">Total readings</span>
+              <strong id="summaryCount">0</strong>
+            </div>
+            <div class="summary-item">
+              <span class="label">Avg HR</span>
+              <strong id="summaryHrAvg">--</strong>
+            </div>
+            <div class="summary-item">
+              <span class="label">Avg SpO2</span>
+              <strong id="summarySpo2Avg">--</strong>
+            </div>
+            <div class="summary-item">
+              <span class="label">Avg Temp</span>
+              <strong id="summaryTempAvg">--</strong>
+            </div>
+          </div>
+
+          <div class="insight-row">
+            <div class="insight-box">
+              <span class="label">Heart rate range</span>
+              <strong id="summaryHrRange">--</strong>
+            </div>
+            <div class="insight-box">
+              <span class="label">SpO2 range</span>
+              <strong id="summarySpo2Range">--</strong>
+            </div>
+            <div class="insight-box">
+              <span class="label">Temp range</span>
+              <strong id="summaryTempRange">--</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="analysis-card chart-card">
+          <div class="analysis-head">
+            <div>
+              <p class="eyebrow">Trends</p>
+              <h2>Reading history chart</h2>
+            </div>
+            <span class="pill soft">Past readings</span>
+          </div>
+          <svg id="trendChart" viewBox="0 0 700 280" aria-label="Health trends chart"></svg>
+          <p id="trendNote" class="muted">Waiting for data...</p>
+        </article>
+      </section>
+
+      <section class="records-panel">
+        <div class="analysis-head">
+          <div>
+            <p class="eyebrow">Records</p>
+            <h2>Past health readings</h2>
+          </div>
+          <p class="muted">Most recent readings first</p>
+        </div>
+        <div id="recordsList" class="records-list"></div>
+      </section>
+    </main>
+
+    <script src="history.js"></script>
+  </body>
+</html>

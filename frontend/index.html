@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ESP32 Health Monitor - Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="dashboard">
+    <main class="dashboard-shell">
+      <header class="dashboard-hero">
+        <div>
+          <p class="eyebrow">Signed in</p>
+          <h1>ESP32 Health Monitor</h1>
+          <p class="sub" id="usernameDisplay">-</p>
+        </div>
+        <div class="hero-actions">
+          <a class="ghost-btn ghost-link" href="/history">History</a>
+          <button id="logoutBtn" type="button" class="ghost-btn">Logout</button>
+        </div>
+      </header>
+
+      <section class="status-row">
+        <div class="status-card">
+          <span class="label">Status</span>
+          <span id="status" class="value">Connecting...</span>
+        </div>
+        <div class="status-card">
+          <span class="label">Serial</span>
+          <span id="serial" class="value">-</span>
+        </div>
+      </section>
+
+      <section class="metric-grid">
+        <article class="metric-card accent-hr">
+          <h2>Heart Rate</h2>
+          <p id="hr" class="metric">--</p>
+          <p class="unit">bpm</p>
+        </article>
+
+        <article class="metric-card accent-spo2">
+          <h2>SpO2</h2>
+          <p id="spo2" class="metric">--</p>
+          <p class="unit">%</p>
+        </article>
+
+        <article class="metric-card accent-temp">
+          <h2>Temperature</h2>
+          <p id="temp" class="metric">--</p>
+          <p class="unit">deg C</p>
+        </article>
+      </section>
+
+      <section class="info-panel">
+        <p>Reading #<span id="readingNumber">0</span></p>
+        <p>Last update: <span id="updated">-</span></p>
+        <p>Serial error: <span id="serialError">-</span></p>
+      </section>
+
+      <section class="control-panel">
+        <div class="control-header">
+          <div>
+            <p class="eyebrow">Measurement control</p>
+            <h2>Sensor actions</h2>
+          </div>
+          <p id="saveResult" class="muted">-</p>
+        </div>
+
+        <div class="send-row">
+          <button id="onBtn" type="button">ON</button>
+          <button id="retakeBtn" type="button">RETAKE</button>
+          <button id="offBtn" type="button">OFF</button>
+        </div>
+
+        <button id="saveBtn" type="button" class="save-btn" disabled>Save Reading</button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup - ESP32 Health Monitor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="signup">
+    <main class="auth-shell">
+      <section class="auth-card">
+        <p class="eyebrow">New account</p>
+        <h1>Signup</h1>
+        <p class="sub">Create a unique username and password.</p>
+
+        <form id="authForm" class="auth-form">
+          <input id="usernameInput" type="text" placeholder="Unique username" maxlength="100" autocomplete="username" />
+          <input id="passwordInput" type="password" placeholder="Create password" maxlength="200" autocomplete="new-password" />
+          <button id="submitBtn" type="submit">Create Account</button>
+        </form>
+
+        <p id="authError" class="error-text"></p>
+        <p class="auth-link-text">Already registered? <a href="/login">Login</a></p>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>
